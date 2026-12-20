@@ -1,0 +1,167 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  writer
+}
+
+enum Status {
+  draft
+  pending
+  published
+  rejected
+}
+
+enum State {
+  active
+  blocked
+}
+
+model User {
+  id           String    @id @default(cuid()) @map("_id")
+  name         String
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(writer)
+  status       State     @default(active)
+  bio          String    @default("")
+  avatar       String    @default("")
+  social       Json      @default("[]")
+  verified     DateTime?
+  created      DateTime  @default(now())
+  posts        Post[]
+  media        Media[]
+  tokens       Token[]
+  series       Series[]
+}
+
+model Token {
+  hash    String   @id @map("_id")
+  kind    String
+  expires DateTime
+  uid     String
+  user    User     @relation(fields: [uid], references: [id], onDelete: Cascade)
+}
+
+model Limit {
+  key     String   @id @map("_id")
+  count   Int
+  expires DateTime
+}
+
+model Category {
+  id          String     @id @default(cuid()) @map("_id")
+  parentId    String?
+  parent      Category?  @relation("tree", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children    Category[] @relation("tree")
+  name        String
+  slug        String     @unique
+  description String
+  posts       Post[]
+}
+
+model Series {
+  id          String @id @default(cuid()) @map("_id")
+  title       String
+  slug        String @unique
+  description String
+  createdBy   String
+  creator     User   @relation(fields: [createdBy], references: [id])
+  posts       Post[]
+}
+
+model Tag {
+  id      String   @id @default(cuid()) @map("_id")
+  name    String
+  slug    String   @unique
+  postIds String[]
+  posts   Post[]   @relation(fields: [postIds], references: [id])
+}
+
+model Post {
+  id          String    @id @default(cuid()) @map("_id")
+  authorId    String
+  author      User?     @relation(fields: [authorId], references: [id])
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  seriesId    String?
+  series      Series?   @relation(fields: [seriesId], references: [id])
+  tagIds      String[]
+  tags        Tag[]     @relation(fields: [tagIds], references: [id])
+  title       String
+  slug        String    @unique
+  excerpt     String
+  content     String
+  image       String
+  alt         String
+  caption     String
+  metaTitle   String
+  description String
+  status      Status    @default(draft)
+  note        String    @default("")
+  featured    Boolean   @default(false)
+  reading     Int
+  published   DateTime?
+  updated     DateTime  @updatedAt
+  views       Int       @default(0)
+
+  @@index([status, published])
+  @@index([categoryId])
+  @@index([published])
+}
+
+model Page {
+  id      String   @id @default(cuid()) @map("_id")
+  title   String
+  slug    String   @unique
+  content String
+  updated DateTime @updatedAt
+}
+
+model Settings {
+  id        String  @id @default("site") @map("_id")
+  name      String  @default("Inkwell")
+  logo      String  @default("")
+  head      String  @default("")
+  footer    String  @default("")
+  ads       String  @default("")
+  robots    String  @default("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /writer")
+  slots     Json    @default("{}")
+  submitted Boolean @default(false)
+}
+
+model Message {
+  id      String   @id @default(cuid()) @map("_id")
+  name    String
+  email   String
+  subject String
+  message String
+  read    Boolean  @default(false)
+  created DateTime @default(now())
+}
+
+model Media {
+  id      String   @id @default(cuid()) @map("_id")
+  url     String   @unique
+  width   Int
+  height  Int
+  format  String   @default("WebP")
+  alt     String
+  uid     String
+  user    User     @relation(fields: [uid], references: [id])
+  created DateTime @default(now())
+}
+
+model Subscriber {
+  key     String   @default(uuid())
+  email   String   @id @map("_id")
+  created DateTime @default(now())
+}

@@ -1,0 +1,59 @@
+{
+  "name": "inkwell",
+  "private": true,
+  "scripts": {
+    "dev": "vite build && node --env-file-if-exists=.env --watch --import tsx server.tsx",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --env-file-if-exists=.env --import tsx server.tsx --production",
+    "seed": "node --env-file-if-exists=.env --import tsx prisma/seed.ts",
+    "db:local": "node local.mjs",
+    "db:push": "prisma db push --skip-generate",
+    "watch:client": "vite build --watch",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@fontsource-variable/merriweather": "^5.3.1",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
+    "@fontsource-variable/noto-sans-gujarati": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@prisma/client": "^6.19.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tiptap/extension-highlight": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "mongodb": "^6.22.0",
+    "mongodb-memory-server-core": "^10.4.3",
+    "nodemailer": "^10.6.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "sanitize-html": "^2.19.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "^2.16.2",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prisma": "^6.19.3",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.52.0"
+  }
+}

@@ -1,0 +1,43 @@
+// Shared by Express for deep links and by React Router for client navigation.
+export const publicPages = [
+  "about",
+  "contact",
+  "privacy-policy",
+  "terms",
+  "disclaimer",
+];
+export const routePaths = [
+  "/",
+  "/blog/:slug",
+  "/category/:slug",
+  "/author/:username",
+  "/search",
+  "/trending",
+  ...publicPages.map((page) => "/" + page),
+  "/login",
+  "/forgot",
+  "/reset",
+  "/notice",
+  "/unsubscribe",
+  "/verify",
+  "/resend",
+  "/writer",
+  "/writer/editor",
+  "/writer/posts",
+  "/writer/profile",
+  "/admin",
+  "/admin/editor",
+  "/admin/posts",
+  "/admin/categories",
+  "/admin/writers",
+  "/admin/messages",
+  "/admin/settings",
+  "/admin/media",
+  "/admin/pages",
+  "*",
+];
+export const routes = routePaths.map((path) => ({
+  id: path,
+  path,
+  caseSensitive: true,
+}));

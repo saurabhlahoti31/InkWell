@@ -1,0 +1,36 @@
+@font-face {
+  font-family: ui;
+  src: url("../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ui: ui;
+}
+@font-face {
+  font-family: Merriweather;
+  src: url("../node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --serif: Merriweather;
+}
+@font-face {
+  font-family: gu;
+  src: url("../node_modules/@fontsource-variable/noto-sans-gujarati/files/noto-sans-gujarati-gujarati-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --gu: gu;
+}
+@font-face {
+  font-family: hi;
+  src: url("../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --hi: hi;
+}
