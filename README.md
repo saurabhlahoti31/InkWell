@@ -94,5 +94,3 @@ For a separate migration, run migration/export.cjs with the former PostgreSQL Pr
 Use a disposable local sample database, installed Chrome and a running server with matching SITE_URL. Run `node --env-file=.env tests/check.mjs` for browser layout, role screens, rejection, revision, approval and sitemap checks. It creates temporary sessions and removes its test post. For development auth checks redirect dev output to dev.log and run `node --env-file=.env tests/auth.mjs` with DEMO=true. Keep that log private because it contains development email tokens. Run `npx tsc --noEmit` and build before releasing.
 
 
-#   I n k W e l l  
- 

@@ -1,7 +1,7 @@
 node_modules
 .next
 .env*
-.env.example
+!.env.example
 *.tsbuildinfo
 *.log
 .pg/
@@ -16,3 +16,6 @@ react-preview*.png
 
 .uploads/
 design-review/
+*.env
+records.bin
+*.zip
