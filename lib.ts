@@ -5,7 +5,7 @@ import sanitize from "sanitize-html";
 const g = globalThis as any;
 export const db: PrismaClient = (g.db ??= new PrismaClient());
 export const env = process.env,
-  base = env.SITE_URL || "http://localhost:3000",
+  base = (env.SITE_URL || env.RENDER_EXTERNAL_URL || "http://localhost:3000").replace(/\/+$/, ""),
   demo =
     env.DEMO === "true" &&
     env.NODE_ENV !== "production" &&

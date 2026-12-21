@@ -302,7 +302,20 @@ figure {
   min-height: 120px;
 }
 .side .pad {
+  min-width: 0;
   padding: 16px;
+}
+.card.side > .pad:only-child {
+  grid-column: 1 / -1;
+}
+.narrow .side .topic {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.narrow .side small {
+  display: block;
 }
 .side h3 {
   font-size: 18px;

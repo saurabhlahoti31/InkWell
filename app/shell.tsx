@@ -35,7 +35,7 @@ export function Shell({
   const nav = (
     <>
       <details>
-        <summary>Categories ⌄</summary>
+        <summary>Categories</summary>
         <div className="drop">
           {cats.map((c) => (
             <Link key={c.id} to={"/category/" + c.slug}>

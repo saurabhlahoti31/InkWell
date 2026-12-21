@@ -521,19 +521,24 @@ export default async function Page({ route: r, value: v, query: q }: Props) {
     else end.setUTCDate(end.getUTCDate() + 1);
     where.published = { gte: start, lt: end };
   } else if (r === "search" && term) {
-    const all = [
-      { title: contains },
-      { excerpt: contains },
-      { content: contains },
-      { category: { name: contains } },
-      { author: { name: contains } },
-    ];
-    where.OR =
-      q.filter === "Author"
-        ? [all[4]]
-        : q.filter === "Category"
-          ? [all[3]]
-          : all;
+    if (q.filter === "Author") where.author = { name: contains };
+    else if (q.filter === "Category") where.category = { name: contains };
+    else {
+      // Match titles like "Test 11", "Test11" and "Test-11" interchangeably.
+      const boundary = /(?<=[\p{L}\p{M}])[\s-]*(?=\p{N})|(?<=\p{N})[\s-]*(?=\p{L})/gu;
+      const titles = new Set([term, ...["", " ", "-"].map(
+        (separator) => term.replace(boundary, separator),
+      )]);
+      where.OR = [
+        ...Array.from(titles, (value) => ({
+          title: { ...contains, contains: value },
+        })),
+        { excerpt: contains },
+        { content: contains },
+        { category: { name: contains } },
+        { author: { name: contains } },
+      ];
+    }
   }
   const page = Math.min(100000, Math.max(1, parseInt(q.page) || 1)),
     total = await db.post.count({ where }),

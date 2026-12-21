@@ -2,6 +2,16 @@
 
 Inkwell is an independent multi-author publication built with React 19, Vite, Express 5, TypeScript, Tailwind, TipTap and MongoDB through Prisma 6. The home edition uses a date line, section navigation, a lead story and two supporting columns inspired by [The Times of India](https://timesofindia.indiatimes.com/). It uses its own branding and sample copy.
 
+## Deploy on Render
+
+Use an initialized MongoDB Atlas database. For a new database only, follow the fresh installation instructions below with SAMPLES=false and the target Atlas URL before deploying. The Blueprint never seeds or modifies the schema. The health check requests /ads.txt, which requires a settings record.
+
+1. Push render.yaml and lib.ts to your GitHub branch. Choose New → Blueprint in Render and connect this repository. The default plan is free.
+2. Enter DATABASE_URL with /inkwell before the query string, TURNSTILE_SITE_KEY and TURNSTILE_SECRET in Render. Keep secrets out of Git. Omit SITE_URL to use the assigned Render URL. For a custom domain set SITE_URL to the exact HTTPS origin without a trailing slash.
+3. Under Connect → Outbound, copy the service's IP ranges into Atlas Network Access. Retry the deployment if the first health check failed. Allow the actual service hostname in Cloudflare Turnstile for sign-in, signup and other public forms.
+4. Configure S3_BUCKET, S3_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, MEDIA_URL and, for compatible providers, S3_ENDPOINT for image uploads. Local .uploads files are not deployed.
+5. For Gmail SMTP use a paid instance and set MAIL_FROM, GMAIL_APP_PASSWORD and SIGNUP_NOTIFY_TO. Free services block standard SMTP ports. Check the home page, login, image upload and email delivery before launch.
+
 ## Run this workspace
 
 The local development preview uses http://127.0.0.1:3142. The ignored .env contains a randomly generated owner password and test database password. Open /login using ADMIN_EMAIL and ADMIN_PASSWORD. Never commit .env, logs or .mongo.
